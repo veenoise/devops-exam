@@ -1,0 +1,5 @@
+gitea_clone_url = "http://localhost:3000/gitea/terraform-docker-exam.git"
+gitea_web_url = "http://localhost:3000/gitea/terraform-docker-exam"
+health_checker_container_id = "e21abd3f1169919ab7d85feb744f0269e50ff6cf41b7e8c8139039037ee53daf"
+network_id = "9d3605d92f52cd82405ce99c9e5a96bd4ce63efab091a67f05a8e5a47bf9773a"
+nginx_container_id = "6e6acf11c9872c7deb3c1b2e16b56ba49500d78869732fa5e8c96aa579dd0de3"

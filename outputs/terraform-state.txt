@@ -1,0 +1,343 @@
+# gitea_repository.private_repo:
+resource "gitea_repository" "private_repo" {
+    allow_manual_merge          = true
+    allow_merge_commits         = true
+    allow_rebase                = true
+    allow_rebase_explicit       = true
+    allow_squash_merge          = true
+    archived                    = false
+    auto_init                   = true
+    autodetect_manual_merge     = true
+    clone_url                   = "http://localhost:3000/gitea/terraform-docker-exam.git"
+    created                     = "2026-06-12 10:45:57 +0800 PST"
+    default_branch              = "main"
+    description                 = [90mnull[0m[0m
+    has_issues                  = true
+    has_projects                = true
+    has_pull_requests           = true
+    has_wiki                    = true
+    html_url                    = "http://localhost:3000/gitea/terraform-docker-exam"
+    id                          = "2"
+    ignore_whitespace_conflicts = true
+    issue_labels                = "Default"
+    migration_issue_labels      = true
+    migration_milestones        = true
+    migration_mirror_interval   = "8h0m0s"
+    migration_releases          = true
+    mirror                      = false
+    name                        = "terraform-docker-exam"
+    permission_admin            = true
+    permission_pull             = true
+    permission_push             = true
+    private                     = true
+    repo_template               = false
+    ssh_url                     = "git@localhost:gitea/terraform-docker-exam.git"
+    updated                     = "2026-06-12 12:21:55 +0800 PST"
+    username                    = "gitea"
+    website                     = [90mnull[0m[0m
+}
+
+# gitea_repository_branch_protection.branch_protect:
+resource "gitea_repository_branch_protection" "branch_protect" {
+    approval_whitelist_teams                = []
+    approval_whitelist_users                = []
+    block_merge_on_official_review_requests = false
+    block_merge_on_outdated_branch          = false
+    block_merge_on_rejected_reviews         = false
+    dismiss_stale_approvals                 = false
+    enable_approval_whitelist               = false
+    enable_merge_whitelist                  = false
+    enable_push                             = true
+    enable_push_whitelist                   = false
+    enable_status_check                     = false
+    id                                      = "main"
+    merge_whitelist_teams                   = []
+    merge_whitelist_users                   = []
+    name                                    = "terraform-docker-exam"
+    protected_file_patterns                 = [90mnull[0m[0m
+    push_whitelist_deploy_keys              = false
+    push_whitelist_teams                    = []
+    push_whitelist_users                    = []
+    require_signed_commits                  = false
+    required_approvals                      = 2
+    rule_name                               = "main"
+    status_check_patterns                   = []
+    unprotected_file_patterns               = [90mnull[0m[0m
+    username                                = "gitea"
+}
+
+
+# module.docker-app.docker_container.curl:
+resource "docker_container" "curl" {
+    attach                                      = false
+    bridge                                      = [90mnull[0m[0m
+    command                                     = [
+        "sh",
+        "-c",
+        "while true; do curl -sf http://exam-web-server:80 || echo 'Health check failed'; sleep 30; done",
+    ]
+    container_read_refresh_timeout_milliseconds = 15000
+    cpu_set                                     = [90mnull[0m[0m
+    cpu_shares                                  = 0
+    dns                                         = []
+    dns_opts                                    = []
+    dns_search                                  = []
+    domainname                                  = [90mnull[0m[0m
+    entrypoint                                  = [
+        "/entrypoint.sh",
+    ]
+    env                                         = []
+    group_add                                   = []
+    hostname                                    = "e21abd3f1169"
+    id                                          = "e21abd3f1169919ab7d85feb744f0269e50ff6cf41b7e8c8139039037ee53daf"
+    image                                       = "curlimages/curl:8.17.0"
+    init                                        = false
+    ipc_mode                                    = "private"
+    log_driver                                  = "json-file"
+    log_opts                                    = {}
+    logs                                        = false
+    max_retry_count                             = 0
+    memory                                      = 0
+    memory_reservation                          = 0
+    memory_swap                                 = 0
+    must_run                                    = true
+    name                                        = "exam-health-checker"
+    network_data                                = [
+        {
+            gateway                   = "172.19.0.1"
+            global_ipv6_address       = [90mnull[0m[0m
+            global_ipv6_prefix_length = 0
+            ip_address                = "172.19.0.3"
+            ip_prefix_length          = 16
+            ipv6_gateway              = [90mnull[0m[0m
+            mac_address               = "ba:f3:2f:b5:41:df"
+            network_name              = "exam-network"
+        },
+    ]
+    network_mode                                = "bridge"
+    pid_mode                                    = [90mnull[0m[0m
+    platform                                    = "linux"
+    privileged                                  = false
+    publish_all_ports                           = false
+    read_only                                   = false
+    remove_volumes                              = true
+    restart                                     = "no"
+    rm                                          = false
+    runtime                                     = "runc"
+    security_opts                               = []
+    shm_size                                    = 64
+    start                                       = true
+    stdin_open                                  = false
+    stop_signal                                 = [90mnull[0m[0m
+    stop_timeout                                = 0
+    storage_opts                                = {}
+    sysctls                                     = {}
+    tmpfs                                       = {}
+    tty                                         = false
+    user                                        = "curl_user"
+    userns_mode                                 = [90mnull[0m[0m
+    wait                                        = false
+    wait_timeout                                = 60
+    working_dir                                 = "/home/curl_user"
+
+    labels {
+        label = "environment"
+        value = "development"
+    }
+    labels {
+        label = "managed-by"
+        value = "terraform"
+    }
+    labels {
+        label = "project"
+        value = "devops-exam"
+    }
+
+    networks_advanced {
+        aliases        = []
+        driver_opts    = []
+        gw_priority    = 0
+        ipv4_address   = [90mnull[0m[0m
+        ipv6_address   = [90mnull[0m[0m
+        link_local_ips = []
+        mac_address    = [90mnull[0m[0m
+        name           = "exam-network"
+    }
+}
+
+# module.docker-app.docker_container.nginx:
+resource "docker_container" "nginx" {
+    attach                                      = false
+    bridge                                      = [90mnull[0m[0m
+    command                                     = [
+        "nginx",
+        "-g",
+        "daemon off;",
+    ]
+    container_read_refresh_timeout_milliseconds = 15000
+    cpu_set                                     = [90mnull[0m[0m
+    cpu_shares                                  = 0
+    domainname                                  = [90mnull[0m[0m
+    entrypoint                                  = [
+        "/docker-entrypoint.sh",
+    ]
+    env                                         = []
+    hostname                                    = "6e6acf11c987"
+    id                                          = "6e6acf11c9872c7deb3c1b2e16b56ba49500d78869732fa5e8c96aa579dd0de3"
+    image                                       = "sha256:09369da6b10306312cd908661320086bf87fbae1b6b0c49a1f50ba531fef2eab"
+    init                                        = false
+    ipc_mode                                    = "private"
+    log_driver                                  = "json-file"
+    logs                                        = false
+    max_retry_count                             = 0
+    memory                                      = 0
+    memory_reservation                          = 0
+    memory_swap                                 = 0
+    must_run                                    = true
+    name                                        = "exam-web-server"
+    network_data                                = [
+        {
+            gateway                   = "172.19.0.1"
+            global_ipv6_address       = [90mnull[0m[0m
+            global_ipv6_prefix_length = 0
+            ip_address                = "172.19.0.2"
+            ip_prefix_length          = 16
+            ipv6_gateway              = [90mnull[0m[0m
+            mac_address               = "86:06:10:75:59:b6"
+            network_name              = "exam-network"
+        },
+    ]
+    network_mode                                = "bridge"
+    pid_mode                                    = [90mnull[0m[0m
+    platform                                    = "linux"
+    privileged                                  = false
+    publish_all_ports                           = false
+    read_only                                   = false
+    remove_volumes                              = true
+    restart                                     = "no"
+    rm                                          = false
+    runtime                                     = "runc"
+    security_opts                               = []
+    shm_size                                    = 64
+    start                                       = true
+    stdin_open                                  = false
+    stop_signal                                 = "SIGQUIT"
+    stop_timeout                                = 0
+    tty                                         = false
+    user                                        = [90mnull[0m[0m
+    userns_mode                                 = [90mnull[0m[0m
+    wait                                        = false
+    wait_timeout                                = 60
+    working_dir                                 = [90mnull[0m[0m
+
+    healthcheck {
+        interval       = "30s"
+        retries        = 3
+        start_interval = "0s"
+        start_period   = "0s"
+        test           = [
+            "CMD",
+            "curl",
+            "-f",
+            "http://localhost:80",
+        ]
+        timeout        = "10s"
+    }
+
+    labels {
+        label = "environment"
+        value = "development"
+    }
+    labels {
+        label = "managed-by"
+        value = "terraform"
+    }
+    labels {
+        label = "project"
+        value = "devops-exam"
+    }
+
+    networks_advanced {
+        aliases        = []
+        driver_opts    = []
+        ipv4_address   = [90mnull[0m[0m
+        ipv6_address   = [90mnull[0m[0m
+        link_local_ips = []
+        mac_address    = [90mnull[0m[0m
+        name           = "exam-network"
+    }
+
+    ports {
+        external = 8081
+        internal = 80
+        ip       = "0.0.0.0"
+        protocol = "tcp"
+    }
+
+    volumes {
+        container_path  = "/var/cache/nginx"
+        from_container  = [90mnull[0m[0m
+        host_path       = [90mnull[0m[0m
+        selinux_relabel = [90mnull[0m[0m
+        volume_name     = "exam-web-data"
+    }
+}
+
+# module.docker-app.docker_image.curl:
+resource "docker_image" "curl" {
+    id          = "sha256:935d9100e9ba842cdb060de42472c7ca90cfe9a7c96e4dacb55e79e560b3ff40curlimages/curl:8.17.0"
+    image_id    = "sha256:935d9100e9ba842cdb060de42472c7ca90cfe9a7c96e4dacb55e79e560b3ff40"
+    name        = "curlimages/curl:8.17.0"
+    repo_digest = "curlimages/curl@sha256:935d9100e9ba842cdb060de42472c7ca90cfe9a7c96e4dacb55e79e560b3ff40"
+}
+
+# module.docker-app.docker_image.nginx:
+resource "docker_image" "nginx" {
+    id          = "sha256:09369da6b10306312cd908661320086bf87fbae1b6b0c49a1f50ba531fef2eabnginx:1.27.4"
+    image_id    = "sha256:09369da6b10306312cd908661320086bf87fbae1b6b0c49a1f50ba531fef2eab"
+    name        = "nginx:1.27.4"
+    repo_digest = "nginx@sha256:09369da6b10306312cd908661320086bf87fbae1b6b0c49a1f50ba531fef2eab"
+}
+
+# module.docker-app.docker_network.network:
+resource "docker_network" "network" {
+    attachable   = false
+    driver       = "bridge"
+    id           = "9d3605d92f52cd82405ce99c9e5a96bd4ce63efab091a67f05a8e5a47bf9773a"
+    ingress      = false
+    internal     = false
+    ipam_driver  = "default"
+    ipam_options = {}
+    ipv6         = false
+    name         = "exam-network"
+    options      = {
+        "com.docker.network.enable_ipv4" = "true"
+        "com.docker.network.enable_ipv6" = "false"
+    }
+    scope        = "local"
+
+    ipam_config {
+        aux_address = {}
+        gateway     = "172.19.0.1"
+        ip_range    = [90mnull[0m[0m
+        subnet      = "172.19.0.0/16"
+    }
+}
+
+# module.docker-app.docker_volume.volume:
+resource "docker_volume" "volume" {
+    driver      = "local"
+    driver_opts = {}
+    id          = "exam-web-data"
+    mountpoint  = "/var/lib/docker/volumes/exam-web-data/_data"
+    name        = "exam-web-data"
+}
+
+
+Outputs:
+
+gitea_clone_url = "http://localhost:3000/gitea/terraform-docker-exam.git"
+gitea_web_url = "http://localhost:3000/gitea/terraform-docker-exam"
+health_checker_container_id = "e21abd3f1169919ab7d85feb744f0269e50ff6cf41b7e8c8139039037ee53daf"
+network_id = "9d3605d92f52cd82405ce99c9e5a96bd4ce63efab091a67f05a8e5a47bf9773a"
+nginx_container_id = "6e6acf11c9872c7deb3c1b2e16b56ba49500d78869732fa5e8c96aa579dd0de3"

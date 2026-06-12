@@ -1,0 +1,22 @@
+var.gitea_repo_owner_username
+  Gitea repository owner username
+
+  Enter a value: 
+var.gitea_token
+  Gitea token
+
+  Enter a value: 
+
+module.docker-app.docker_volume.volume: Refreshing state... [id=exam-web-data]
+module.docker-app.docker_network.network: Refreshing state... [id=9d3605d92f52cd82405ce99c9e5a96bd4ce63efab091a67f05a8e5a47bf9773a]
+module.docker-app.docker_image.nginx: Refreshing state... [id=sha256:09369da6b10306312cd908661320086bf87fbae1b6b0c49a1f50ba531fef2eabnginx:1.27.4]
+module.docker-app.docker_image.curl: Refreshing state... [id=sha256:935d9100e9ba842cdb060de42472c7ca90cfe9a7c96e4dacb55e79e560b3ff40curlimages/curl:8.17.0]
+gitea_repository.private_repo: Refreshing state... [id=2]
+gitea_repository_branch_protection.branch_protect: Refreshing state... [id=main]
+module.docker-app.docker_container.nginx: Refreshing state... [id=6e6acf11c9872c7deb3c1b2e16b56ba49500d78869732fa5e8c96aa579dd0de3]
+module.docker-app.docker_container.curl: Refreshing state... [id=e21abd3f1169919ab7d85feb744f0269e50ff6cf41b7e8c8139039037ee53daf]
+
+No changes. Your infrastructure matches the configuration.
+
+Terraform has compared your real infrastructure against your configuration
+and found no differences, so no changes are needed.
